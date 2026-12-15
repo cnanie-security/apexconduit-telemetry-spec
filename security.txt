@@ -1,7 +1,27 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
 Contact: mailto:security@cnanie-security.com
 Contact: mailto:ops@cnanie-security.com
 Expires: 2027-12-15T00:00:00.000Z
+Encryption: https://cnanie-security.com/.well-known/pgp-key.txt
 Preferred-Languages: en, he
 Canonical: https://cnanie-security.com/.well-known/security.txt
-Policy: https://cnanie-security.com/#item-16k-disclosure
+Policy: https://cnanie-security.com/#governance
 Acknowledgments: https://cnanie-security.com/advisory-2026-AR-04.html
+-----BEGIN PGP SIGNATURE-----
+
+wsFzBAEBCAAdBQJrII4YFiEEoRCCU3/mdEvn3VGWpcJGNA0me3IACgkQpcJGNA0m
+e3IyNQ//X2ATPxgvfCxrehVa8GUcVd9dTwzILVi6ECBze6Rs3Bx2gZWAYJFFGQRy
+9MWEm94OEVydAuNfNV5G4XwmvdtaUPx3TKfSeiVfe/A7YFzgnasou2XAwg2+IZx5
+aILDuy0/L/jh0k8tdEtB2XWF0Gbi0Z8SaPeKv8hzPZTmGp9T4zyMpS7kgyzz5P39
+/Nc59KBJIsOQnU/1dIdRfSd+5phbCj1Mfm9mNZZH/JXfF59I9ShsfR+m6UxlxRTY
+lI/5qXImgB6O6tuAJiMjk7yzuoU2WQxlGWH5smM60nqZGCnAi6P00V4PjKGQ8Zmg
+ftdtl0MUO55pz3a6cz3bA5B5hBpUh/eOnt3dJI8QxsSUjdVlidM9DGy4TwPo60+f
+/1Jgb57sEmDqNs/wJBPxw3WVgj6hkCs9HQ9bojDNkSuj27KVNium0Datc/jOMxSA
+VQDf6Q6spPl5cRM06HkzEg407VMtgflhQINmsty2pHkj1IfeaIaQRV4JAoNPLRU2
+IfYneM7i87k/0BKsQjHZ1H6s7JsPeInY+slkbVFLuiO783aMGr7lPgNMdV+Nav2/
+GN8b8KqdB+QepPZef1p7d7fYXYj4/2Ub5htNUVY/vdrNKfhWAC/3twdr1M4+GQuN
+nEncaJAemI8kg3FrdaO+zG9omkav6Ev/12NDoQmhK8/BMBAnbm4=
+=W55U
+-----END PGP SIGNATURE-----

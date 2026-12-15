@@ -1,0 +1,71 @@
+{
+  "payloadType": "application/vnd.in-toto+json",
+  "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYnVpbGREZWZpbml0aW9uIjp7ImJ1aWxkVHlwZSI6Imh0dHBzOi8vY25hbmllLXNlY3VyaXR5LmNvbS9zbHNhL2hlcm1ldGljLXN0YXRpYy1yZWxlYXNlL3YxIiwiZXh0ZXJuYWxQYXJhbWV0ZXJzIjp7ImFyY2hldHlwZSI6InRpZXIwLWNhZC1ibHVlcHJpbnQtdjQuMiIsImRvbWFpbiI6ImNuYW5pZS1zZWN1cml0eS5jb20iLCJyZWxlYXNlQ2hhbm5lbCI6InByb2R1Y3Rpb24ifSwiaW50ZXJuYWxQYXJhbWV0ZXJzIjp7ImRldGVybWluaXN0aWNUaW1lc3RhbXAiOjE3OTcyOTI4MDAsInplcm9FeHRlcm5hbFJ1bnRpbWVTY3JpcHRzIjp0cnVlfX0sInJ1bkRldGFpbHMiOnsiYnVpbGRlciI6eyJpZCI6Imh0dHBzOi8vY25hbmllLXNlY3VyaXR5LmNvbS8jYnVpbGRlci1zb3ZlcmVpZ24tcmVsZWFzZS1waXBlbGluZSJ9LCJtZXRhZGF0YSI6eyJpbnZvY2F0aW9uSWQiOiJjc2wtcmVsLTE3OTcyOTU2NDAiLCJzdGFydGVkT24iOiIyMDI2LTEyLTE1VDAwOjQ3OjIwWiJ9fX0sInByZWRpY2F0ZVR5cGUiOiJodHRwczovL3Nsc2EuZGV2L3Byb3ZlbmFuY2UvdjEiLCJzdWJqZWN0IjpbeyJkaWdlc3QiOnsic2hhMjU2IjoiNDBjMTYyNzQwY2NiODFiMTViZGY1N2M3ZGIwNzBkOGM3NmMwYjZiNDk4NmI1ZmRmYmJhMmJkOGY5NTY4MGE2YyJ9LCJuYW1lIjoiL2luZGV4Lmh0bWwifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI4ZDUxMjI4YmQ0YzNmMTJkOWQxOTkzZDk1YjBmNGY1YmRiMmI1YWIzMGQwOTJlNmZiN2E2NzgzMjU4YjBkNTFiIn0sIm5hbWUiOiIvYXJjaGl0ZWN0dXJlLmh0bWwifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI4MzRhNDk2NTA3OWU2NDQ3NzdiY2FjNjBjYmM1MjQxYzE0ODMwYTI4NGE3NTExZjE1NjY3ZTQ3MmUwM2Q0NmVhIn0sIm5hbWUiOiIvYWR2aXNvcnktMjAyNi1BUi0wNC5odG1sIn0seyJkaWdlc3QiOnsic2hhMjU2IjoiZTY1NWRjZTU5YmU5MzcyMDc1MDc0ZTcyZWFlODk1MDk0ZjNhZjg3ZTBlZmZmNDNmZGYxMmRkYzhjOWFmZDY2MyJ9LCJuYW1lIjoiLy53ZWxsLWtub3duL3NlY3VyaXR5LnR4dCJ9LHsiZGlnZXN0Ijp7InNoYTI1NiI6IjA1NmVjNzdlNGQ0NzE0ZDE1OWY2MTMxYTc5N2Q3MTgyMGY0NzY5OTliYzdlYzEwMjQzNmRmN2JlNGNhMzFmMGIifSwibmFtZSI6Ii8ud2VsbC1rbm93bi9wZ3Ata2V5LnR4dCJ9XX0=",
+  "signatures": [
+    {
+      "keyid": "1e0bf70f14fd3288",
+      "alg": "Ed25519",
+      "publicKeyUrl": "https://cnanie-security.com/.well-known/pgp-key.txt",
+      "sig": "TCa9gTmeRG1e1p+xuT86a8Vymq/NH6C5js70norMmrr3p7hTWiJQXDMiBajjXBgO53bAo9WoaTQeIbP7rNbRBA=="
+    }
+  ],
+  "decodedStatementPreview": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "name": "/index.html",
+        "digest": {
+          "sha256": "40c162740ccb81b15bdf57c7db070d8c76c0b6b4986b5fdfbba2bd8f95680a6c"
+        }
+      },
+      {
+        "name": "/architecture.html",
+        "digest": {
+          "sha256": "8d51228bd4c3f12d9d1993d95b0f4f5bdb2b5ab30d092e6fb7a6783258b0d51b"
+        }
+      },
+      {
+        "name": "/advisory-2026-AR-04.html",
+        "digest": {
+          "sha256": "834a4965079e644777bcac60cbc5241c14830a284a7511f15667e472e03d46ea"
+        }
+      },
+      {
+        "name": "/.well-known/security.txt",
+        "digest": {
+          "sha256": "e655dce59be9372075074e72eae895094f3af87e0efff43fdf12ddc8c9afd663"
+        }
+      },
+      {
+        "name": "/.well-known/pgp-key.txt",
+        "digest": {
+          "sha256": "056ec77e4d4714d159f6131a797d71820f476999bc7ec102436df7be4ca31f0b"
+        }
+      }
+    ],
+    "predicateType": "https://slsa.dev/provenance/v1",
+    "predicate": {
+      "buildDefinition": {
+        "buildType": "https://cnanie-security.com/slsa/hermetic-static-release/v1",
+        "externalParameters": {
+          "domain": "cnanie-security.com",
+          "releaseChannel": "production",
+          "archetype": "tier0-cad-blueprint-v4.2"
+        },
+        "internalParameters": {
+          "deterministicTimestamp": 1797292800,
+          "zeroExternalRuntimeScripts": true
+        }
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://cnanie-security.com/#builder-sovereign-release-pipeline"
+        },
+        "metadata": {
+          "invocationId": "csl-rel-1797295640",
+          "startedOn": "2026-12-15T00:47:20Z"
+        }
+      }
+    }
+  }
+}
