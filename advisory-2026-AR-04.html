@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advisory 2026-AR-04 | Cnanie Security Labs Technical Specification</title>
+<link rel="canonical" href="https://cnanie-security.com/advisory-2026-AR-04.html">
+<style>
+  :root { --bg: #07090e; --panel: #0f141d; --border: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+  header { border-bottom: 1px solid var(--border); background: rgba(15,20,29,0.95); padding: 18px 24px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .brand a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+  .brand span { color: var(--accent); }
+  main { max-width: 980px; margin: 40px auto; padding: 0 24px; }
+  .box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 34px; margin-bottom: 28px; }
+  .badge { display: inline-block; background: rgba(56,189,248,0.14); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: 1.75rem; color: #fff; margin-bottom: 14px; line-height: 1.3; }
+  h2 { font-size: 1.25rem; color: #fff; margin: 22px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+  ul { padding-left: 20px; }
+  pre { background: #0a1020; border: 1px solid var(--border); border-radius: 6px; padding: 16px; overflow-x: auto; color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: #131b27; color: #fff; }
+  td { color: var(--muted); }
+  footer { border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; color: var(--muted); font-size: 0.84rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="brand"><a href="/">CNANIE <span>SECURITY LABS</span></a></div>
+    <a href="/" style="font-size:0.9rem;text-decoration:none;">← Return to Portal</a>
+  </div>
+</header>
+<main>
+  <div class="box">
+    <div class="badge">Technical Research Advisory · ID: CSL-2026-AR-04 · Status: Verified Remediation</div>
+    <h1>Mitigating Asynchronous State-Machine Desynchronization, HMAC Query-Canonicalization Bypass, and WebSocket Control-Plane Exhaustion in High-Frequency Execution Conduits</h1>
+    <p><strong>Published:</strong> Q4 2026 · <strong>Authoring Function:</strong> Cnanie Adversarial Red Team (Yehonatan Elias Cnanie, Principal Security Executive) · <strong>Contact:</strong> security@cnanie-security.com</p>
+    <table>
+      <thead>
+        <tr><th>Finding Class</th><th>CWE Mapping</th><th>Severity</th><th>ApexConduit Control</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Asynchronous Sequence Desynchronization</td><td>CWE-362 (Concurrent Execution Race)</td><td>High (8.1)</td><td>Monotonic 64-slot ring sequence gating + atomic settlement latch</td></tr>
+        <tr><td>URI Query vs. Canonical HMAC Drift</td><td>CWE-347 (Cryptographic Signature Verification)</td><td>High (7.8)</td><td>Deterministic byte-exact prehash canonicalizer prior to wire dispatch</td></tr>
+        <tr><td>Partitioned WebSocket Pool Frame Exhaustion</td><td>CWE-400 (Uncontrolled Resource Consumption)</td><td>Medium (6.5)</td><td>Pinned HTTP/2 &amp; WebSocket multiplexer with zero-reset backpressure</td></tr>
+      </tbody>
+    </table>
+
+    <h2>1. Formal State-Machine Invariant</h2>
+    <p>Autonomous M2M cloud execution pipelines frequently decouple control-plane reasoning turns from transport-plane socket state. When intermediate acknowledgments arrive out of causal order, naive retry loops re-emit stale mutations against an already-transitioned remote state.</p>
+    <pre>Invariant (Zero-Drift Settlement):
+  forall t >= 0:  Seq(Frame_tx[t+1]) > Seq(Receipt_verified[t])
+  and             HMAC_SHA256(K, Canonical(Timestamp || RecvWindow || QueryOrBody)) === Digest_wire
+  and             Reset_Count(Pinned_Mux_Pool) === 0</pre>
+
+    <h2>2. Deterministic Remediation in ApexConduit Telemetry Cloud</h2>
+    <ul>
+      <li><strong>Shared-Memory Differential Ring:</strong> Eliminates redundant state reloads by projecting each settled transition into a 64-slot constant-stride shared memory ring with SHA-256 receipt verification.</li>
+      <li><strong>File-Descriptor Isolation:</strong> Replaces inherited pipe descriptors with kernel-isolated temporary descriptors, eliminating child-handle EOF deadlocks across POSIX and Windows NT nodes.</li>
+      <li><strong>Pinned Multiplexer Transport:</strong> Maintains persistent TLS 1.3 / HTTP/2 upstream pools with sub-millisecond local loopback routing and real-time byte-counter telemetry.</li>
+    </ul>
+
+    <h2>3. Disclosure &amp; Verification Contact</h2>
+    <p>For technical inquiries, enterprise SaaS architecture reviews, or vulnerability coordination under RFC 9116, contact <strong>security@cnanie-security.com</strong> or <strong>ops@cnanie-security.com</strong> (Cnanie Security Labs, Reg. ID 216015776, 41 Yehoshua Bin-Nun Street, Herzliya, Israel).</p>
+  </div>
+</main>
+<footer>
+  &copy; 2026 Cnanie Security Labs (Reg. ID 216015776). All rights reserved · <a href="/.well-known/security.txt">security.txt</a>
+</footer>
+</body>
+</html>

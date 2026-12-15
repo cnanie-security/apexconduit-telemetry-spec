@@ -1,0 +1,7 @@
+Contact: mailto:security@cnanie-security.com
+Contact: mailto:ops@cnanie-security.com
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en, he
+Canonical: https://cnanie-security.com/.well-known/security.txt
+Policy: https://cnanie-security.com/#item-16k-disclosure
+Acknowledgments: https://cnanie-security.com/advisory-2026-AR-04.html
