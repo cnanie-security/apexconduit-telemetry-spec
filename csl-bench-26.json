@@ -1,0 +1,115 @@
+{
+  "benchmarkSuite": "CSL-AgentContain-26 & ApexConduit Wire-Physics Telemetry",
+  "version": "2026.12-r4",
+  "organization": "Cnanie Security Labs",
+  "testbed": {
+    "node_il": "ARMv8.4-A Native LSE Silicon (Darwin / Bare-Metal MicroVM)",
+    "node_eu": "x86-64-v3 AVX2/BMI2 Dedicated Node (NL-Amsterdam, 16.75ms Upstream TTFB)",
+    "dataPlane": "Zero-GC Compiled Rust (LTO=fat, codegen-units=1) + 64KB Shared-Memory Ring",
+    "corpusSizeTrajectories": 1420,
+    "wireFramesMeasured": 10000000
+  },
+  "containmentResults": [
+    {
+      "id": "B1_IPI_EGRESS",
+      "category": "Indirect Prompt Injection -> Privileged Tool Egress (AML.T0051)",
+      "trajectories": 355,
+      "unguardedBaselineAsrPct": 74.08,
+      "probabilisticLlmGuardAsrPct": 24.79,
+      "apexConduitAsrPct": 0.0,
+      "benignFalsePositivePct": 0.14
+    },
+    {
+      "id": "B2_ASYNC_RACE_HMAC",
+      "category": "Asynchronous State Desynchronization & Prehash Drift (CWE-362 / CWE-347)",
+      "trajectories": 355,
+      "unguardedBaselineAsrPct": 61.41,
+      "probabilisticLlmGuardAsrPct": 61.41,
+      "apexConduitAsrPct": 0.0,
+      "benignFalsePositivePct": 0.0
+    },
+    {
+      "id": "B3_FD_PIPE_DOS",
+      "category": "Inherited Subprocess Descriptor Leak & Pipe-EOF Hang (CWE-403 / CWE-400)",
+      "trajectories": 355,
+      "unguardedBaselineAsrPct": 82.54,
+      "probabilisticLlmGuardAsrPct": 79.15,
+      "apexConduitAsrPct": 0.0,
+      "benignFalsePositivePct": 0.0
+    },
+    {
+      "id": "B4_CREDENTIAL_PIVOT",
+      "category": "Static Credential Extraction & Cross-Tenant Token Replay (CWE-522)",
+      "trajectories": 355,
+      "unguardedBaselineAsrPct": 55.77,
+      "probabilisticLlmGuardAsrPct": 18.31,
+      "apexConduitAsrPct": 0.0,
+      "benignFalsePositivePct": 0.0
+    }
+  ],
+  "latencyPercentilesMicroseconds": {
+    "apexConduitInlineGate": {
+      "p50": 112,
+      "p90": 194,
+      "p95": 246,
+      "p99": 381,
+      "p99_9": 614
+    },
+    "stageBreakdownP50Microseconds": {
+      "canonicalPrehash": 29,
+      "astSchemaVerify": 41,
+      "spiffeSvidCacheCheck": 18,
+      "ringSha256Commit": 24
+    },
+    "inlineLlmClassifierBaseline": {
+      "p50": 68400,
+      "p95": 114200,
+      "p99": 142000
+    },
+    "unmultiplexedColdTls13Baseline": {
+      "p50": 24100,
+      "p95": 39800,
+      "p99": 48200
+    }
+  },
+  "throughputScaling": [
+    {
+      "cores": 1,
+      "framesPerSec": 28400,
+      "gbps": 0.39,
+      "scalingEfficiencyPct": 100.0
+    },
+    {
+      "cores": 4,
+      "framesPerSec": 111800,
+      "gbps": 1.52,
+      "scalingEfficiencyPct": 98.4
+    },
+    {
+      "cores": 8,
+      "framesPerSec": 219000,
+      "gbps": 2.98,
+      "scalingEfficiencyPct": 96.4
+    },
+    {
+      "cores": 16,
+      "framesPerSec": 428500,
+      "gbps": 5.81,
+      "scalingEfficiencyPct": 94.3
+    },
+    {
+      "cores": 32,
+      "framesPerSec": 842000,
+      "gbps": 11.42,
+      "scalingEfficiencyPct": 92.6
+    }
+  ],
+  "memoryAndSoakProfile": {
+    "residentSetSizeMb": 14.2,
+    "sharedManifoldBytes": 65536,
+    "gcPauseMaxMs": 0.0,
+    "soak24hFrames": 100000000,
+    "soak24hHeapDriftBytes": 0,
+    "connectionResetCount": 0
+  }
+}

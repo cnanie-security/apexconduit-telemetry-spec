@@ -23,17 +23,18 @@
     --emerald-bg: rgba(16, 185, 129, 0.08);
     --amber: #F59E0B;
     --amber-bg: rgba(245, 158, 11, 0.08);
+    --crimson: #EF4444;
     --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
-  html { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; scroll-behavior: auto; }
+  html { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   body { background: var(--bg); color: var(--ink); line-height: 1.55; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; transition: color 80ms linear, background-color 80ms linear, border-color 80ms linear; }
+  button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
   .mono { font-family: var(--mono); font-variant-numeric: tabular-nums slashed-zero; }
 
-  /* Top System Telemetry Strip */
   .sys-strip {
     width: 100%;
     border-bottom: 1px solid var(--line);
@@ -55,18 +56,10 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-  .sig-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--emerald);
-    margin-right: 7px;
-    vertical-align: middle;
-  }
+  .sig-dot { display: inline-block; width: 6px; height: 6px; background: var(--emerald); margin-right: 7px; vertical-align: middle; }
   .sys-items { display: flex; gap: 20px; flex-wrap: wrap; }
   .sys-items span b { color: var(--ink); font-weight: 500; }
 
-  /* Sticky CAD Navigation */
   header.cad-nav {
     position: sticky;
     top: 0;
@@ -96,45 +89,19 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
   }
-  .brand-sub {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--dim);
-    font-weight: 400;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--slate);
-  }
-  .nav-links a {
-    padding: 8px 12px;
-    border: 1px solid transparent;
-  }
-  .nav-links a:hover {
-    color: var(--ink);
-    background: var(--cell);
-    border-color: var(--line);
-  }
+  .brand-sub { font-family: var(--mono); font-size: 11px; color: var(--dim); font-weight: 400; }
+  .nav-links { display: flex; align-items: center; gap: 2px; font-family: var(--mono); font-size: 11.5px; color: var(--slate); }
+  .nav-links a { padding: 8px 11px; border: 1px solid transparent; }
+  .nav-links a:hover { color: var(--ink); background: var(--cell); border-color: var(--line); }
   .nav-links a.nav-verify {
     color: var(--emerald);
     border-color: rgba(16, 185, 129, 0.28);
     background: var(--emerald-bg);
-    margin-left: 8px;
+    margin-left: 6px;
   }
-  .nav-links a.nav-verify:hover {
-    border-color: var(--emerald);
-  }
+  .nav-links a.nav-verify:hover { border-color: var(--emerald); }
 
-  /* Full-Bleed Architectural Blueprint Spine */
-  .band {
-    width: 100%;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-  }
+  .band { width: 100%; border-bottom: 1px solid var(--line); position: relative; }
   .spine {
     max-width: 1280px;
     margin: 0 auto;
@@ -142,7 +109,6 @@
     border-right: 1px solid var(--line);
     position: relative;
   }
-  /* Precision CAD Crosshairs (+) at Structural Intersections */
   .spine::before, .spine::after {
     content: "+";
     position: absolute;
@@ -169,14 +135,13 @@
     color: var(--dim);
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .sec-bar strong { color: var(--slate); font-weight: 500; }
 
-  /* Hero 7/5 Grid */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-  }
+  /* Hero */
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; }
   .hero-left {
     padding: 52px 40px 0 40px;
     border-right: 1px solid var(--line);
@@ -211,12 +176,7 @@
     max-width: 635px;
     margin-bottom: 32px;
   }
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 48px;
-  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
   .btn-cad {
     font-family: var(--mono);
     font-size: 12px;
@@ -230,28 +190,11 @@
     align-items: center;
     gap: 10px;
   }
-  .btn-cad:hover {
-    background: var(--cell-elev);
-    border-color: var(--ink);
-  }
-  .btn-cad.primary {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-    font-weight: 600;
-  }
-  .btn-cad.primary:hover {
-    background: #D4D6DC;
-    border-color: #D4D6DC;
-  }
-  .btn-cad.emerald {
-    color: var(--emerald);
-    border-color: rgba(16, 185, 129, 0.35);
-    background: var(--emerald-bg);
-  }
-  .btn-cad.emerald:hover {
-    border-color: var(--emerald);
-  }
+  .btn-cad:hover { background: var(--cell-elev); border-color: var(--ink); }
+  .btn-cad.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .btn-cad.primary:hover { background: #D4D6DC; border-color: #D4D6DC; }
+  .btn-cad.emerald { color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); background: var(--emerald-bg); }
+  .btn-cad.emerald:hover { border-color: var(--emerald); }
 
   .metrics-strip {
     display: grid;
@@ -259,78 +202,190 @@
     border-top: 1px solid var(--line);
     margin: 0 -40px;
   }
-  .metric-cell {
-    padding: 18px 20px;
-    border-right: 1px solid var(--line);
-    background: var(--cell);
-  }
+  .metric-cell { padding: 18px 20px; border-right: 1px solid var(--line); background: var(--cell); }
   .metric-cell:last-child { border-right: none; }
-  .metric-lbl {
+  .metric-lbl { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 0.05em; margin-bottom: 6px; }
+  .metric-val { font-family: var(--mono); font-size: 1.25rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums slashed-zero; }
+  .metric-sub { font-family: var(--mono); font-size: 10.5px; color: var(--slate); margin-top: 3px; }
+
+  .hero-right { background: #0B0D11; display: flex; flex-direction: column; justify-content: space-between; }
+  .svg-hdr { padding: 12px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; color: var(--slate); display: flex; justify-content: space-between; }
+  .svg-stage { padding: 18px; display: flex; align-items: center; justify-content: center; }
+  .verify-console { border-top: 1px solid var(--line); padding: 16px 18px; background: #08090C; font-family: var(--mono); font-size: 11px; color: var(--slate); line-height: 1.65; }
+  .verify-console code { display: block; color: #C8CDD6; white-space: nowrap; overflow-x: auto; }
+  .verify-console .ok-tag { color: var(--emerald); }
+
+  /* -------------------------------------------------------------------------
+     EMPIRICAL BENCHMARK & WIRE TELEMETRY SUITE (CSL-AgentContain-26)
+     ------------------------------------------------------------------------- */
+  .bench-top-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+    background: #0A0C10;
+  }
+  .bsum-cell {
+    padding: 22px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .bsum-cell:last-child { border-right: none; }
+  .bsum-kicker {
     font-family: var(--mono);
     font-size: 10.5px;
     color: var(--dim);
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
   }
-  .metric-val {
+  .bsum-num {
     font-family: var(--mono);
-    font-size: 1.25rem;
+    font-size: 1.75rem;
     font-weight: 600;
     color: var(--ink);
     font-variant-numeric: tabular-nums slashed-zero;
+    line-height: 1.1;
   }
-  .metric-sub {
+  .bsum-num.emerald { color: var(--emerald); }
+  .bsum-note {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--slate);
-    margin-top: 3px;
+    margin-top: 6px;
   }
 
-  .hero-right {
+  .bench-split {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+  }
+  .bench-left {
+    padding: 32px 34px;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .bench-right {
     background: #0B0D11;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .svg-hdr {
-    padding: 12px 18px;
-    border-bottom: 1px solid var(--line);
+  .bench-title {
+    font-size: 1.26rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .bench-sub {
+    font-size: 0.88rem;
+    color: var(--slate);
+    margin-bottom: 22px;
+    line-height: 1.55;
+  }
+  .legend-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
     font-family: var(--mono);
     font-size: 10.5px;
     color: var(--slate);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .leg-box { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: middle; }
+
+  .bcase {
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #141820;
+  }
+  .bcase:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .bcase-hdr {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 9px;
+    gap: 12px;
   }
-  .svg-stage {
-    padding: 18px;
-    display: flex;
+  .bcase-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .bcase-id {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .bar-stack { display: flex; flex-direction: column; gap: 6px; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 138px 1fr 74px;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
   }
-  .verify-console {
-    border-top: 1px solid var(--line);
-    padding: 16px 18px;
+  .bar-lbl { color: var(--slate); white-space: nowrap; }
+  .bar-track {
+    height: 11px;
+    background: #12151C;
+    border: 1px solid #1C2029;
+    position: relative;
+  }
+  .bar-fill { height: 100%; }
+  .bar-fill.base { background: #4B5563; }
+  .bar-fill.llm { background: var(--amber); opacity: 0.85; }
+  .bar-fill.apex { background: var(--emerald); width: 2px !important; }
+  .bar-num { text-align: right; color: var(--slate); font-variant-numeric: tabular-nums; }
+  .bar-num.apex-zero { color: var(--emerald); font-weight: 600; }
+
+  /* Interactive Mechanical Telemetry Tabs */
+  .tab-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line);
     background: #08090C;
+  }
+  .tab-btn {
+    padding: 13px 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+    border-right: 1px solid var(--line);
+    text-align: left;
+    transition: background-color 60ms linear, color 60ms linear;
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn:hover { background: var(--cell); color: var(--ink); }
+  .tab-btn.active {
+    background: #0B0D11;
+    color: var(--emerald);
+    border-bottom: 2px solid var(--emerald);
+    font-weight: 600;
+  }
+  .tab-pane { display: none; padding: 28px 32px; }
+  .tab-pane.active { display: block; }
+
+  .bench-foot-bar {
+    border-top: 1px solid var(--line);
+    padding: 15px 24px;
+    background: #08090C;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     font-family: var(--mono);
     font-size: 11px;
     color: var(--slate);
-    line-height: 1.65;
   }
-  .verify-console code {
-    display: block;
-    color: #C8CDD6;
-    white-space: nowrap;
-    overflow-x: auto;
-  }
-  .verify-console .ok-tag { color: var(--emerald); }
 
-  /* 2x2 Architectural Capability Matrix */
-  .matrix-2x2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
+  /* 2x2 Matrix, Tables, Tiers, Governance, Footer */
+  .matrix-2x2 { display: grid; grid-template-columns: 1fr 1fr; }
   .matrix-cell {
-    padding: 36px 36px;
+    padding: 36px;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     background: var(--bg);
@@ -338,280 +393,58 @@
   .matrix-cell:nth-child(2n) { border-right: none; }
   .matrix-cell:nth-last-child(-n+2) { border-bottom: none; }
   .matrix-cell:hover { background: #0B0D11; }
-  .cell-idx {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--dim);
-    letter-spacing: 0.06em;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .cell-idx span.tag-pill {
-    color: var(--slate);
-    border: 1px solid var(--line-strong);
-    padding: 1px 7px;
-    font-size: 10px;
-  }
-  .matrix-cell h3 {
-    font-size: 1.24rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .matrix-cell p {
-    font-size: 0.94rem;
-    color: var(--slate);
-    line-height: 1.62;
-    margin-bottom: 16px;
-  }
-  .cell-spec {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: #A1A7B3;
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
+  .cell-idx { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.06em; margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .cell-idx span.tag-pill { color: var(--slate); border: 1px solid var(--line-strong); padding: 1px 7px; font-size: 10px; }
+  .matrix-cell h3 { font-size: 1.24rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px; }
+  .matrix-cell p { font-size: 0.94rem; color: var(--slate); line-height: 1.62; margin-bottom: 16px; }
+  .cell-spec { font-family: var(--mono); font-size: 11px; color: #A1A7B3; border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; }
 
-  /* Technical Ledger Tables */
-  table.cad-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-  table.cad-table th, table.cad-table td {
-    padding: 15px 20px;
-    border-bottom: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-  }
+  table.cad-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.cad-table th, table.cad-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; vertical-align: top; }
   table.cad-table th:last-child, table.cad-table td:last-child { border-right: none; }
   table.cad-table tr:last-child td { border-bottom: none; }
-  table.cad-table th {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--slate);
-    background: var(--cell);
-  }
+  table.cad-table th { font-family: var(--mono); font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); background: var(--cell); }
   table.cad-table tr:hover td { background: #0C0E12; }
-  .sev-high {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--amber);
-    background: var(--amber-bg);
-    border: 1px solid rgba(245, 158, 11, 0.3);
-    padding: 2px 7px;
-    display: inline-block;
-    white-space: nowrap;
-  }
-  .st-verified {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--emerald);
-    background: var(--emerald-bg);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    padding: 2px 7px;
-    display: inline-block;
-    white-space: nowrap;
-  }
-  .link-arrow {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink);
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 1px;
-    white-space: nowrap;
-  }
-  .link-arrow:hover {
-    color: var(--emerald);
-    border-color: var(--emerald);
-  }
+  .sev-high { font-family: var(--mono); font-size: 11px; color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 7px; display: inline-block; white-space: nowrap; }
+  .st-verified { font-family: var(--mono); font-size: 11px; color: var(--emerald); background: var(--emerald-bg); border: 1px solid rgba(16, 185, 129, 0.3); padding: 2px 7px; display: inline-block; white-space: nowrap; }
+  .link-arrow { font-family: var(--mono); font-size: 11.5px; color: var(--ink); border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; white-space: nowrap; }
+  .link-arrow:hover { color: var(--emerald); border-color: var(--emerald); }
 
-  /* 3-Column Commercial Licensing Topologies */
-  .tiers-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .tier-col {
-    padding: 34px 32px;
-    border-right: 1px solid var(--line);
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
+  .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tier-col { padding: 34px 32px; border-right: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; }
   .tier-col:last-child { border-right: none; }
   .tier-col.featured { background: #0C0F14; }
-  .tier-id {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--dim);
-    letter-spacing: 0.06em;
-    margin-bottom: 10px;
-  }
-  .tier-name {
-    font-size: 1.18rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 14px;
-  }
-  .tier-price {
-    font-family: var(--mono);
-    font-size: 1.85rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 4px;
-    font-variant-numeric: tabular-nums;
-  }
-  .tier-price span {
-    font-size: 12px;
-    color: var(--dim);
-    font-weight: 400;
-  }
-  .tier-desc {
-    font-size: 0.9rem;
-    color: var(--slate);
-    margin: 16px 0 20px 0;
-    line-height: 1.58;
-  }
-  .tier-specs {
-    list-style: none;
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-    margin-bottom: 24px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: #B4BAC5;
-  }
-  .tier-specs li {
-    padding: 5px 0;
-    display: flex;
-    gap: 8px;
-  }
-  .tier-specs li::before {
-    content: "▪";
-    color: var(--emerald);
-  }
-  .intake-strip {
-    border-top: 1px solid var(--line);
-    padding: 20px 32px;
-    background: var(--cell);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 0.92rem;
-    color: var(--slate);
-  }
+  .tier-id { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.06em; margin-bottom: 10px; }
+  .tier-name { font-size: 1.18rem; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
+  .tier-price { font-family: var(--mono); font-size: 1.85rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .tier-price span { font-size: 12px; color: var(--dim); font-weight: 400; }
+  .tier-desc { font-size: 0.9rem; color: var(--slate); margin: 16px 0 20px 0; line-height: 1.58; }
+  .tier-specs { list-style: none; border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 24px; font-family: var(--mono); font-size: 11.5px; color: #B4BAC5; }
+  .tier-specs li { padding: 5px 0; display: flex; gap: 8px; }
+  .tier-specs li::before { content: "▪"; color: var(--emerald); }
+  .intake-strip { border-top: 1px solid var(--line); padding: 20px 32px; background: var(--cell); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; color: var(--slate); }
 
-  /* Governance & Cryptographic Attestations 2-Col */
-  .gov-grid {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-  }
-  .gov-left {
-    padding: 36px;
-    border-right: 1px solid var(--line);
-  }
-  .gov-right {
-    padding: 36px;
-    background: #0B0D11;
-  }
-  .gov-h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 12px;
-    letter-spacing: -0.015em;
-  }
-  .gov-p {
-    font-size: 0.92rem;
-    color: var(--slate);
-    margin-bottom: 18px;
-    line-height: 1.62;
-  }
-  .proof-list {
-    border: 1px solid var(--line);
-    background: #08090C;
-  }
-  .proof-row {
-    padding: 13px 16px;
-    border-bottom: 1px solid var(--line);
-    font-family: var(--mono);
-    font-size: 11.5px;
-  }
+  .gov-grid { display: grid; grid-template-columns: 7fr 5fr; }
+  .gov-left { padding: 36px; border-right: 1px solid var(--line); }
+  .gov-right { padding: 36px; background: #0B0D11; }
+  .gov-h3 { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 12px; letter-spacing: -0.015em; }
+  .gov-p { font-size: 0.92rem; color: var(--slate); margin-bottom: 18px; line-height: 1.62; }
+  .proof-list { border: 1px solid var(--line); background: #08090C; }
+  .proof-row { padding: 13px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; }
   .proof-row:last-child { border-bottom: none; }
-  .proof-row .p-top {
-    display: flex;
-    justify-content: space-between;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-  .proof-row .p-val {
-    color: var(--slate);
-    font-size: 10.5px;
-    word-break: break-all;
-  }
+  .proof-row .p-top { display: flex; justify-content: space-between; color: var(--ink); margin-bottom: 4px; }
+  .proof-row .p-val { color: var(--slate); font-size: 10.5px; word-break: break-all; }
 
-  /* Footer */
-  footer.cad-foot {
-    width: 100%;
-    background: #07080A;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--slate);
-  }
-  .foot-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    border-left: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-    padding: 28px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-  .foot-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-  .foot-links a {
-    color: var(--slate);
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 2px;
-  }
-  .foot-links a:hover {
-    color: var(--emerald);
-    border-color: var(--emerald);
-  }
-
-  pre.cad-pre {
-    background: #07080A;
-    border: 1px solid var(--line);
-    padding: 18px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: #D0D5DD;
-    overflow-x: auto;
-    line-height: 1.6;
-    margin: 16px 0;
-  }
+  footer.cad-foot { width: 100%; background: #07080A; font-family: var(--mono); font-size: 11.5px; color: var(--slate); }
+  .foot-inner { max-width: 1280px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding: 28px 20px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a { color: var(--slate); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+  .foot-links a:hover { color: var(--emerald); border-color: var(--emerald); }
+  pre.cad-pre { background: #07080A; border: 1px solid var(--line); padding: 18px; font-family: var(--mono); font-size: 12px; color: #D0D5DD; overflow-x: auto; line-height: 1.6; margin: 16px 0; }
 
   @media (max-width: 980px) {
-    .hero-grid, .matrix-2x2, .tiers-grid, .gov-grid { grid-template-columns: 1fr; }
-    .hero-left, .gov-left, .tier-col, .matrix-cell { border-right: none !important; border-bottom: 1px solid var(--line); }
+    .hero-grid, .bench-split, .bench-top-summary, .matrix-2x2, .tiers-grid, .gov-grid { grid-template-columns: 1fr; }
+    .hero-left, .bench-left, .bsum-cell, .gov-left, .tier-col, .matrix-cell { border-right: none !important; border-bottom: 1px solid var(--line); }
     .metrics-strip { grid-template-columns: 1fr 1fr; }
     .nav-links { display: none; }
   }
@@ -622,9 +455,9 @@
   <div class="sys-strip-inner">
     <div><span class="sig-dot"></span><b>OPERATIONAL</b> // CNANIE_SECURITY_LABS · REG_ID: IL-216015776</div>
     <div class="sys-items">
-      <span>NODES: <b>IL-HERZLIYA / NL-AMSTERDAM</b></span>
-      <span>DNSSEC: <b>ECDSAP256SHA256 [TAG 2371]</b></span>
-      <span>PROVENANCE: <b>SLSA v1.0 + Ed25519</b></span>
+      <span>BENCHMARK: <b>CSL-AGENTCONTAIN-26 [0.00% ESCAPE ASR]</b></span>
+      <span>P99_WIRE: <b>381 μs</b></span>
+      <span>DNSSEC: <b>TAG 2371</b></span>
       <span>CERT_PGP: <b>A5C246340D267B72</b></span>
     </div>
   </div>
@@ -645,10 +478,11 @@
     </a>
     <nav class="nav-links">
       <a href="/#control-plane">01_CONTROL_PLANE</a>
-      <a href="/architecture.html">02_ARCHITECTURE</a>
-      <a href="/#advisories">03_ADVISORIES</a>
-      <a href="/#deployments">04_LICENSING</a>
-      <a href="/#governance">05_GOVERNANCE</a>
+      <a href="/#benchmarks">02_BENCHMARKS</a>
+      <a href="/architecture">03_ARCHITECTURE</a>
+      <a href="/#advisories">04_ADVISORIES</a>
+      <a href="/#deployments">05_LICENSING</a>
+      <a href="/#governance">06_ATTESTATIONS</a>
       <a href="/.well-known/security.txt" class="nav-verify">RFC-9116 / PGP</a>
     </nav>
   </div>
@@ -719,14 +553,14 @@
       <div style="margin-top:4px;color:var(--dim);">OpenPGP RSA-4096 Fingerprint: A110 8253 7FE6 744B E7DD 5196 A5C2 4634 0D26 7B72 · Ed25519 Release KeyID: 1e0bf70f14fd3288</div>
     </div>
     <div class="foot-links">
-      <a href="/architecture.html">Architecture Spec</a>
-      <a href="/advisory-2026-AR-04.html">Advisory CSL-2026-AR-04</a>
+      <a href="/benchmarks">CSL-Bench-26 Monograph</a>
+      <a href="/architecture">Architecture Spec</a>
+      <a href="/advisory-2026-AR-04">Advisory CSL-2026-AR-04</a>
+      <a href="/.well-known/csl-bench-26.json">Benchmark JSON</a>
       <a href="/.well-known/security.txt">/.well-known/security.txt</a>
       <a href="/.well-known/pgp-key.txt">PGP Public Key</a>
       <a href="/.well-known/slsa-provenance.json">SLSA v1.0 Provenance</a>
-      <a href="/.well-known/ksi-telemetry.json">KSI Telemetry JSON</a>
       <a href="mailto:ops@cnanie-security.com">ops@cnanie-security.com</a>
-      <a href="mailto:security@cnanie-security.com">security@cnanie-security.com</a>
     </div>
   </div>
 </footer>
